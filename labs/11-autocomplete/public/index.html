@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autocomplete lab</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Autocomplete as a state machine</h1>
+      <p>50,000 products. Try “oak”, “tab”, “etagere”, then slow the network down.</p>
+    </header>
+
+    <main>
+      <form id="search" role="search">
+        <label for="q">Search products</label>
+        <div class="combo">
+          <input
+            id="q" type="text" name="q" role="combobox" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"
+            maxlength="100" aria-autocomplete="list" aria-expanded="false" aria-controls="options"
+          />
+          <div id="popup" hidden>
+            <ul id="options" role="listbox" aria-label="Suggestions"></ul>
+            <p id="message"></p>
+            <button type="button" id="again">Try again</button>
+          </div>
+          <button>Search</button>
+        </div>
+        <p id="live" class="sr-only" role="status" aria-live="polite"></p>
+        <p id="chosen">Nothing chosen yet.</p>
+      </form>
+
+      <section class="panel">
+        <h2>Network</h2>
+        <label>Latency <input type="range" id="latency" min="0" max="2000" step="50" value="100" /> <output></output></label>
+        <label>Jitter up to <input type="range" id="jitter" min="0" max="3000" step="50" value="300" /> <output></output></label>
+        <label>Failures <input type="range" id="fail" min="0" max="100" step="5" value="0" /> <output></output></label>
+        <h2>Protections</h2>
+        <label>Debounce <input type="range" id="debounce" min="0" max="500" step="10" value="150" /> <output></output></label>
+        <label><input type="checkbox" id="abort" checked /> Abort the previous request</label>
+        <label><input type="checkbox" id="stale" checked /> Ignore answers to old questions</label>
+        <label><input type="checkbox" id="cache" checked /> Cache answers (LRU 200, 60 s)</label>
+      </section>
+
+      <section class="panel">
+        <h2>Counters</h2>
+        <dl id="stats"></dl>
+        <button type="button" id="reset">Reset</button>
+      </section>
+
+      <section class="panel">
+        <h2>Machine state</h2>
+        <pre id="state"></pre>
+      </section>
+    </main>
+  </body>
+</html>

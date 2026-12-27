@@ -1,0 +1,16 @@
+{
+  "name": "lab-06-cache-simulator",
+  "private": true,
+  "type": "module",
+  "description": "Module 06 lab: a trace-driven cache simulator with eviction policies, TTLs, a bounded origin and stampede strategies",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node src/main.ts",
+    "policies": "node src/main.ts policies",
+    "latency": "node src/main.ts latency",
+    "stampede": "node src/main.ts stampede",
+    "expiry": "node src/main.ts expiry",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p ."
+  }
+}

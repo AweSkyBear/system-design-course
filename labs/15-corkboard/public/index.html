@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Corkboard</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main id="sign-in" hidden>
+      <div class="card">
+        <img src="/icon.svg" alt="" width="48" height="48" />
+        <h1>Corkboard</h1>
+        <p>Pick who you are. This is a demo sign-in: no password, but a real server-side session.</p>
+        <div id="people"></div>
+        <p class="hint" id="second-person"></p>
+      </div>
+    </main>
+
+    <div id="app" hidden>
+      <header>
+        <img src="/icon.svg" alt="" width="28" height="28" />
+        <label class="sr-only" for="boards">Board</label>
+        <select id="boards"></select>
+        <button id="new-board" class="ghost" type="button" title="Create a board">＋<span class="sr-only"> New board</span></button>
+        <span id="status" class="pill" role="status"></span>
+        <span class="grow"></span>
+        <ul id="peers" aria-label="People on this board"></ul>
+        <label class="switch"><input id="offline" type="checkbox" role="switch" /> <span>Offline</span></label>
+        <button id="share" class="ghost" type="button">Members</button>
+        <button id="inspect" class="ghost" type="button" aria-expanded="false" aria-controls="inspector">Sync inspector</button>
+        <button id="sign-out" class="ghost" type="button">Sign out</button>
+      </header>
+
+      <div id="workspace">
+        <div id="viewport" tabindex="-1">
+          <div id="canvas" role="region" aria-label="Board">
+            <p id="empty" hidden>No notes yet. Press <kbd>N</kbd> or use the button below.</p>
+            <div id="notes"></div>
+            <div id="cursors" aria-hidden="true"></div>
+          </div>
+        </div>
+        <aside id="inspector" aria-label="Sync inspector" hidden>
+          <h2>Sync inspector</h2>
+          <dl>
+            <div><dt>Confirmed seq</dt><dd id="i-seq"></dd></div>
+            <div><dt>Notes</dt><dd id="i-notes"></dd></div>
+            <div><dt>Pending ops</dt><dd id="i-count"></dd></div>
+          </dl>
+          <button id="drop" type="button">Drop the connection</button>
+          <h3>Pending overlay</h3>
+          <ol id="i-pending"></ol>
+          <h3>From the server, newest first</h3>
+          <ol id="i-log"></ol>
+        </aside>
+      </div>
+
+      <div id="toolbar" role="toolbar" aria-label="New note">
+        <button id="add" class="primary" type="button">＋ Add note <kbd>N</kbd></button>
+        <div id="palette" role="radiogroup" aria-label="Colour for new notes"></div>
+      </div>
+      <p id="help" class="sr-only">
+        Arrow keys move the note, with Shift in larger steps. Enter edits, C changes the colour, Delete removes it.
+      </p>
+      <div id="toasts" role="status" aria-live="polite"></div>
+    </div>
+
+    <dialog id="members" aria-labelledby="members-title">
+      <h2 id="members-title">Members</h2>
+      <ul id="member-list"></ul>
+      <form method="dialog"><button class="primary">Done</button></form>
+    </dialog>
+    <dialog id="board-dialog" aria-labelledby="board-title">
+      <form id="board-form" method="dialog">
+        <h2 id="board-title">New board</h2>
+        <label>Title <input id="board-name" required maxlength="100" autocomplete="off" /></label>
+        <div class="row">
+          <button id="board-cancel" type="button" class="ghost">Cancel</button>
+          <button value="create" class="primary">Create</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

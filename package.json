@@ -1,0 +1,22 @@
+{
+  "name": "system-design-course",
+  "private": true,
+  "type": "module",
+  "description": "System Design for Experienced Frontend Developers — free course site (VitePress) + labs",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "labs:test": "node scripts/labs.mjs test",
+    "labs:typecheck": "node scripts/labs.mjs typecheck",
+    "verify:videos": "node scripts/verify-videos.mjs",
+    "verify:lessons": "node scripts/verify-lessons.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.13"
+  }
+}

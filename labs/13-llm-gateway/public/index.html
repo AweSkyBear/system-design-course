@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab 13 · Model gateway</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Streaming model gateway</h1>
+      <p>A mock model behind a real gateway. Ask something, press Stop, reload in mid-answer, or break a model.</p>
+    </header>
+    <div class="layout">
+      <main>
+        <div id="messages" tabindex="0" role="region" aria-label="Conversation"></div>
+        <p id="announce" class="visually-hidden" role="status"></p>
+        <form id="composer">
+          <label for="question">Your question</label>
+          <textarea id="question" rows="2" required maxlength="2000">What does a gateway add?</textarea>
+          <div class="bar">
+            <button id="send">Send</button>
+            <button type="button" id="stop" hidden>Stop</button>
+            <button type="button" id="regenerate" disabled>Regenerate</button>
+            <button type="button" id="clear">New chat</button>
+          </div>
+          <div class="bar" id="examples">
+            <span class="hint">Try:</span>
+            <button type="button">Show me some code</button>
+            <button type="button">Return HTML</button>
+          </div>
+        </form>
+      </main>
+      <aside>
+        <h2>User</h2>
+        <label>Signed in as <select id="user"><option>alice</option><option>bob</option></select></label>
+        <h2>Daily token budget</h2>
+        <meter id="budget" min="0" max="5000" value="0" aria-label="Tokens left today"></meter>
+        <p id="budget-text" class="hint"></p>
+        <h2>Break the models</h2>
+        <label>mock-large <select class="fault" data-model="mock-large"></select></label>
+        <label>mock-small <select class="fault" data-model="mock-small"></select></label>
+        <h2>Event stream</h2>
+        <ol id="log" tabindex="0" aria-label="Event stream"></ol>
+      </aside>
+    </div>
+    <section aria-labelledby="ledger-title">
+      <h2 id="ledger-title">Usage ledger</h2>
+      <div class="scroll"><table id="ledger"></table></div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Virtual list</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root { color-scheme: light dark; --accent: light-dark(#0f766e, #2dd4bf); --line: light-dark(#d6dbe1, #3a4350); --bg: light-dark(#f6f8fa, #14181d); --card: light-dark(#fff, #1c2229) }
+      * { box-sizing: border-box }
+      body { margin: 0 auto; max-width: 900px; height: 100dvh; padding: 20px; display: flex; flex-direction: column; gap: 14px; font: 15px/1.5 system-ui, sans-serif; background: var(--bg) }
+      h1 { margin: 0; font-size: 1.4rem }
+      .bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center }
+      fieldset { display: flex; gap: 14px; border: 0; margin: 0; padding: 0 } legend { float: left; margin-right: 12px; font-weight: 600 }
+      button, input[type='number'] { font: inherit; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: inherit }
+      input[type='number'] { width: 7.5em } input[type='radio'] { accent-color: var(--accent) }
+      button { cursor: pointer } button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); font-weight: 600 }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+      dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 0 }
+      dl div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px }
+      dt { font-size: 12px; opacity: .75 } dd { margin: 0; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums }
+      /* We keep our own anchor, so the browser's scroll anchoring must not correct the same shift twice. */
+      #scroller { flex: 1; min-height: 200px; overflow: auto; overflow-anchor: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px }
+      #sizer { position: relative }
+      .row { padding: 8px 14px; border-bottom: 1px solid var(--line) }
+      .row strong { color: var(--accent) } .row p { margin: 0 }
+      [data-mode='virtual'] .row { position: absolute; top: 0; left: 0; right: 0; contain: layout style }
+    </style>
+  </head>
+  <body>
+    <h1>100,000 notes</h1>
+    <div class="bar">
+      <fieldset>
+        <legend>Renderer</legend>
+        <label><input type="radio" name="mode" value="virtual" checked /> Virtual</label>
+        <label><input type="radio" name="mode" value="naive" /> Naive (first 5,000)</label>
+      </fieldset>
+      <button id="auto" type="button" aria-pressed="false">Auto-scroll</button>
+      <form id="jump"><label>Row <input id="row" type="number" min="1" max="100000" value="50000" required /></label> <button>Jump</button></form>
+    </div>
+    <dl>
+      <div><dt>Rows in the list</dt><dd id="rows">–</dd></div>
+      <div><dt>DOM elements</dt><dd id="nodes">–</dd></div>
+      <div><dt>First render</dt><dd id="render">–</dd></div>
+      <div><dt>Frame gap p95</dt><dd id="p95">–</dd></div>
+      <div><dt>Worst gap, last 120</dt><dd id="worst">–</dd></div>
+    </dl>
+    <main id="scroller" tabindex="0" role="region" aria-label="Notes"><div id="sizer"></div></main>
+    <script type="module" src="/src/app.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Client cache lab</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Rendered = confirmed + pending</h1>
+      <p>Edit a note, then make the network misbehave and watch which column moves.</p>
+    </header>
+
+    <form id="network" class="panel controls" aria-label="Network conditions">
+      <label><input type="checkbox" id="offline" /> Offline</label>
+      <label><input type="checkbox" id="autopull" checked /> Pull changes every second</label>
+      <label>Latency <input type="range" id="latency" min="0" max="3000" step="100" value="800" /> <output id="latency-value">800 ms</output></label>
+      <label>
+        Writes
+        <select id="fault">
+          <option value="none">succeed</option>
+          <option value="before">fail before commit (503)</option>
+          <option value="after">commit, then lose the response</option>
+          <option value="reject">are rejected (403)</option>
+        </select>
+      </label>
+      <button type="button" id="colleague">Grace edits a note</button>
+    </form>
+
+    <p id="status" role="status" aria-live="polite">Loading…</p>
+
+    <main>
+      <section class="panel" aria-labelledby="h-rendered">
+        <h2 id="h-rendered">Rendered <small>what the user sees</small></h2>
+        <ul id="rendered" class="notes"></ul>
+        <form id="add">
+          <input id="new-text" aria-label="New note" placeholder="New note" required autocomplete="off" />
+          <button>Add</button>
+        </form>
+      </section>
+      <section class="panel" aria-labelledby="h-pending">
+        <h2 id="h-pending">Pending <small>our ops, oldest first</small></h2>
+        <ol id="pending"></ol>
+        <h2>Rejected</h2>
+        <ul id="rejected"></ul>
+      </section>
+      <section class="panel" aria-labelledby="h-confirmed">
+        <h2 id="h-confirmed">Confirmed <small>server order, seq <output id="seq">0</output></small></h2>
+        <ul id="confirmed" class="notes"></ul>
+      </section>
+    </main>
+
+    <dialog id="editor" aria-labelledby="h-editor">
+      <form method="dialog">
+        <h2 id="h-editor">Edit note</h2>
+        <label>Text <textarea id="edit-text" rows="3"></textarea></label>
+        <label>Colour <select id="edit-color"><option>yellow</option><option>green</option><option>pink</option><option>blue</option></select></label>
+        <menu>
+          <button value="cancel" formnovalidate>Cancel</button>
+          <button value="save" class="primary">Save</button>
+        </menu>
+      </form>
+    </dialog>
+  </body>
+</html>

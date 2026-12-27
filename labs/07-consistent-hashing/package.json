@@ -1,0 +1,16 @@
+{
+  "name": "lab-07-consistent-hashing",
+  "private": true,
+  "type": "module",
+  "description": "Module 07 lab: modulo hashing vs a hash ring with virtual nodes, weights and bounded loads",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "node src/main.ts",
+    "movement": "node src/main.ts movement",
+    "spread": "node src/main.ts spread",
+    "weights": "node src/main.ts weights",
+    "hotkeys": "node src/main.ts hotkeys",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p ."
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lab 05 · Real-time gateway</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Real-time gateway</h1>
+      <p>One board, two clients, two gateway instances. Edit on one side, break the other, and watch the sequence numbers.</p>
+      <div class="bar">
+        <button type="button" id="burst-10">Add 10 ops</button>
+        <button type="button" id="burst-100">Add 100 ops</button>
+        <span class="hint">History holds the last 50 ops: a gap of 10 is replayed, a gap of 100 needs a snapshot.</span>
+      </div>
+    </header>
+    <main id="clients"></main>
+    <section aria-labelledby="stats-title">
+      <h2 id="stats-title">Gateway statistics</h2>
+      <div class="scroll"><table id="stats"></table></div>
+    </section>
+    <template id="client">
+      <article>
+        <div class="title">
+          <h2></h2>
+          <span class="status" role="status"></span>
+        </div>
+        <div class="board" role="group"></div>
+        <form class="bar">
+          <label>New note <input name="text" maxlength="60" autocomplete="off" required /></label>
+          <button>Add</button>
+        </form>
+        <div class="bar">
+          <button type="button" class="drop">Drop connection</button>
+          <button type="button" class="offline" aria-pressed="false">Go offline</button>
+          <label><input type="checkbox" class="switch" checked /> switch gateway on reconnect</label>
+        </div>
+        <h3>Events received</h3>
+        <ol class="log" tabindex="0" aria-label="Events received"></ol>
+      </article>
+    </template>
+  </body>
+</html>
